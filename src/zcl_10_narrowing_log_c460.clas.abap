@@ -1,22 +1,13 @@
-CLASS zcl_10_narrowing_log_c460 DEFINITION
-  PUBLIC
+class ZCL_10_NARROWING_LOG_C460 definition
+  public
+  create private .
 
-  CREATE PUBLIC .
-
-  PUBLIC SECTION.
-    METHODS:
-     walk
-      RETURNING VALUE(rv_walk) type string.
-  PROTECTED SECTION.
-  PRIVATE SECTION.
+public section.
+protected section.
+private section.
 ENDCLASS.
 
 
 
 CLASS ZCL_10_NARROWING_LOG_C460 IMPLEMENTATION.
-
-
-  METHOD walk.
-     rv_walk = 'The animal walk'.
-  ENDMETHOD.
 ENDCLASS.

@@ -1,21 +1,13 @@
-CLASS zcl_05_inheritance_2_log_c460 DEFINITION INHERITING FROM zcl_04_inheritance_1_log_c460
-  PUBLIC
-  FINAL
-  CREATE PUBLIC .
+class ZCL_05_INHERITANCE_2_LOG_C460 definition
+  public
+  create private .
 
-  PUBLIC SECTION.
-
-    METHODS: my_meth.
-  PROTECTED SECTION.
-  PRIVATE SECTION.
+public section.
+protected section.
+private section.
 ENDCLASS.
 
 
 
 CLASS ZCL_05_INHERITANCE_2_LOG_C460 IMPLEMENTATION.
-
-
-  METHOD my_meth.
-     me->attr1 = 'hijo'.
-  ENDMETHOD.
 ENDCLASS.

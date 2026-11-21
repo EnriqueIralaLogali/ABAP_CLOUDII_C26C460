@@ -1,12 +1,10 @@
-CLASS zcl_29_vat_ind_log_c460 DEFINITION
-  PUBLIC
-  FINAL
-  CREATE PUBLIC .
+class ZCL_29_VAT_IND_LOG_C460 definition
+  public
+  create private .
 
-  PUBLIC SECTION.
-   data: vat_ind type string.
-  PROTECTED SECTION.
-  PRIVATE SECTION.
+public section.
+protected section.
+private section.
 ENDCLASS.
 
 

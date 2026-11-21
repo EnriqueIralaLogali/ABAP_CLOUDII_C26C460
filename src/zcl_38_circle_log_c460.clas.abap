@@ -1,21 +1,13 @@
-CLASS zcl_38_circle_log_c460 DEFINITION
-  PUBLIC
-  FINAL
-  CREATE PUBLIC .
+class ZCL_38_CIRCLE_LOG_C460 definition
+  public
+  create private .
 
-  PUBLIC SECTION.
-
-    INTERFACES zif_06_log_c460 .
-  PROTECTED SECTION.
-  PRIVATE SECTION.
+public section.
+protected section.
+private section.
 ENDCLASS.
 
 
 
 CLASS ZCL_38_CIRCLE_LOG_C460 IMPLEMENTATION.
-
-
-  METHOD zif_06_log_c460~draw_shape.
-    rv_shape = 'Circle'.
-  ENDMETHOD.
 ENDCLASS.

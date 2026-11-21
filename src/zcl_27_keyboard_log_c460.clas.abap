@@ -1,12 +1,10 @@
-CLASS zcl_27_keyboard_log_c460 DEFINITION
-  PUBLIC
-  FINAL
-  CREATE PUBLIC .
+class ZCL_27_KEYBOARD_LOG_C460 definition
+  public
+  create private .
 
-  PUBLIC SECTION.
-    DATA: keyboard_type TYPE string.
-    protected section.
-  PRIVATE SECTION.
+public section.
+protected section.
+private section.
 ENDCLASS.
 
 

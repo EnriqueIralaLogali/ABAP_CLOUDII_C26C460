@@ -1,26 +1,13 @@
-CLASS zcl_34_client_acc_log_c460 DEFINITION
-  PUBLIC
-  FINAL
-  CREATE PUBLIC .
+class ZCL_34_CLIENT_ACC_LOG_C460 definition
+  public
+  create private .
 
-  PUBLIC SECTION.
-
-    DATA: notification TYPE string.
-
-    METHODS:
-      on_new_transfer FOR EVENT new_transfer OF zif_05_log_c460
-        IMPORTING sender.
-
-  PROTECTED SECTION.
-  PRIVATE SECTION.
+public section.
+protected section.
+private section.
 ENDCLASS.
 
 
 
 CLASS ZCL_34_CLIENT_ACC_LOG_C460 IMPLEMENTATION.
-
-
-  METHOD on_new_transfer.
-    me->notification = |{ sender->office }-{ cl_abap_context_info=>get_system_time( ) }|.
-  ENDMETHOD.
 ENDCLASS.

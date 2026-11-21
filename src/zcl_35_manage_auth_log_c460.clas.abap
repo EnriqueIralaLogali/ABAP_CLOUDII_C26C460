@@ -1,33 +1,13 @@
-CLASS zcl_35_manage_auth_log_c460 DEFINITION
-  PUBLIC
-  FINAL
-  CREATE PUBLIC .
+class ZCL_35_MANAGE_AUTH_LOG_C460 definition
+  public
+  create private .
 
-  PUBLIC SECTION.
-
-    METHODS: check_user IMPORTING iv_user TYPE syuname
-                        RAISING   zcx_01_auth_log_c460.
-
-  PROTECTED SECTION.
-  PRIVATE SECTION.
+public section.
+protected section.
+private section.
 ENDCLASS.
 
 
 
 CLASS ZCL_35_MANAGE_AUTH_LOG_C460 IMPLEMENTATION.
-
-
-  METHOD check_user.
-    IF sy-uname = 'CB9980001150'.
-      RAISE EXCEPTION TYPE zcx_01_auth_log_c460
-        EXPORTING
-          textid = zcx_01_auth_log_c460=>no_auth
-*         previous =
-          msgv1  = |{ sy-uname }|
-          msgv2  = 'Create Sales Order'
-*         msgv3  =
-*         msgv4  =
-        .
-    ENDIF.
-  ENDMETHOD.
 ENDCLASS.

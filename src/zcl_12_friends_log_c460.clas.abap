@@ -1,14 +1,10 @@
-CLASS zcl_12_friends_log_c460 DEFINITION
-  PUBLIC
-  FINAL
-  CREATE PRIVATE "PROTECTED "PUBLIC
-  GLOBAL FRIENDS zcl_13_friends_log_c460.
+class ZCL_12_FRIENDS_LOG_C460 definition
+  public
+  create private .
 
-  PUBLIC SECTION.
-  PROTECTED SECTION.
-    DATA: protected_attr TYPE string.
-  PRIVATE SECTION.
-    DATA: private_attr TYPE string.
+public section.
+protected section.
+private section.
 ENDCLASS.
 
 

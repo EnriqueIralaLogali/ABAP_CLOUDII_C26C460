@@ -1,15 +1,10 @@
-CLASS zcl_19_polymorphism_log_c460 DEFINITION ABSTRACT
-  PUBLIC
-  CREATE PUBLIC .
+class ZCL_19_POLYMORPHISM_LOG_C460 definition
+  public
+  create private .
 
-  PUBLIC SECTION.
-
-    METHODS:
-      airplane_type ABSTRACT
-        RETURNING VALUE(rv_airplane_type) TYPE string.
-
-  PROTECTED SECTION.
-  PRIVATE SECTION.
+public section.
+protected section.
+private section.
 ENDCLASS.
 
 

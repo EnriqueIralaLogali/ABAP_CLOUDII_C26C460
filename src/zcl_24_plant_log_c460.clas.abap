@@ -1,22 +1,13 @@
-CLASS zcl_24_plant_log_c460 DEFINITION
-  PUBLIC
-  FINAL
-  CREATE PUBLIC .
+class ZCL_24_PLANT_LOG_C460 definition
+  public
+  create private .
 
-  PUBLIC SECTION.
-   METHODS:
-     assign_company IMPORTING io_company type ref to zif_04_log_c460
-                    RETURNING VALUE(rv_plant) type string.
-  PROTECTED SECTION.
-  PRIVATE SECTION.
+public section.
+protected section.
+private section.
 ENDCLASS.
 
 
 
 CLASS ZCL_24_PLANT_LOG_C460 IMPLEMENTATION.
-
-
-  METHOD assign_company.
-     rv_plant = |Plant was assigned to ... { io_company->define_company( ) }|.
-  ENDMETHOD.
 ENDCLASS.

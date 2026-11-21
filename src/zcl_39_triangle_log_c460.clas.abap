@@ -1,21 +1,13 @@
-CLASS zcl_39_triangle_log_c460 DEFINITION
-  PUBLIC
-  FINAL
-  CREATE PUBLIC .
+class ZCL_39_TRIANGLE_LOG_C460 definition
+  public
+  create private .
 
-  PUBLIC SECTION.
-
-    INTERFACES zif_06_log_c460 .
-  PROTECTED SECTION.
-  PRIVATE SECTION.
+public section.
+protected section.
+private section.
 ENDCLASS.
 
 
 
 CLASS ZCL_39_TRIANGLE_LOG_C460 IMPLEMENTATION.
-
-
-  METHOD zif_06_log_c460~draw_shape.
-  rv_shape = 'Triangle'.
-  ENDMETHOD.
 ENDCLASS.

@@ -1,22 +1,13 @@
-CLASS zcl_16_interfaces_2_log_c460 DEFINITION INHERITING FROM zcl_15_interfaces_log_c460
-  PUBLIC
-  FINAL
-  CREATE PUBLIC .
+class ZCL_16_INTERFACES_2_LOG_C460 definition
+  public
+  create private .
 
-  PUBLIC SECTION.
-
-   METHODS: my_meth.
-
-  PROTECTED SECTION.
-  PRIVATE SECTION.
+public section.
+protected section.
+private section.
 ENDCLASS.
 
 
 
 CLASS ZCL_16_INTERFACES_2_LOG_C460 IMPLEMENTATION.
-
-
-  METHOD my_meth.
-     me->zif_01_log_460~conn_id = '0002'.
-  ENDMETHOD.
 ENDCLASS.

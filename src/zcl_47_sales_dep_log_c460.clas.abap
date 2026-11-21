@@ -1,22 +1,13 @@
-CLASS zcl_47_sales_dep_log_c460 DEFINITION
-  PUBLIC
-  INHERITING FROM zcl_46_observer_log_c460
-  FINAL
-  CREATE PUBLIC .
+class ZCL_47_SALES_DEP_LOG_C460 definition
+  public
+  create private .
 
-  PUBLIC SECTION.
-    DATA: state TYPE string.
-    METHODS: on_modified_state REDEFINITION.
-  PROTECTED SECTION.
-  PRIVATE SECTION.
+public section.
+protected section.
+private section.
 ENDCLASS.
 
 
 
 CLASS ZCL_47_SALES_DEP_LOG_C460 IMPLEMENTATION.
-
-
-  METHOD on_modified_state.
-    me->state = | Sales-{ ev_new_state }|.
-  ENDMETHOD.
 ENDCLASS.

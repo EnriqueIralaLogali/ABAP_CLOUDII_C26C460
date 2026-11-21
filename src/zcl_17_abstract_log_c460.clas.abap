@@ -1,30 +1,13 @@
-CLASS zcl_17_abstract_log_c460 DEFINITION ABSTRACT
-  PUBLIC
+class ZCL_17_ABSTRACT_LOG_C460 definition
+  public
+  create private .
 
-  CREATE PUBLIC .
-
-  PUBLIC SECTION.
-
-   METHODS:
-    merchandise_output
-      RETURNING VALUE(rv_merchandise) type string,
-
-    production_line ABSTRACT
-      RETURNING VALUE(rv_production) type string,
-
-    input_products ABSTRACT
-     RETURNING VALUE(rv_input) type string.
-
-  PROTECTED SECTION.
-  PRIVATE SECTION.
+public section.
+protected section.
+private section.
 ENDCLASS.
 
 
 
 CLASS ZCL_17_ABSTRACT_LOG_C460 IMPLEMENTATION.
-
-
-  METHOD merchandise_output.
-     rv_merchandise = 'Mechandise output'.
-  ENDMETHOD.
 ENDCLASS.

@@ -1,20 +1,13 @@
-CLASS zcl_21_pass_plane_log_c460 DEFINITION INHERITING FROM zcl_19_polymorphism_log_c460
-  PUBLIC
-  FINAL
-  CREATE PUBLIC .
+class ZCL_21_PASS_PLANE_LOG_C460 definition
+  public
+  create private .
 
-  PUBLIC SECTION.
-    METHODS: airplane_type REDEFINITION.
-  PROTECTED SECTION.
-  PRIVATE SECTION.
+public section.
+protected section.
+private section.
 ENDCLASS.
 
 
 
 CLASS ZCL_21_PASS_PLANE_LOG_C460 IMPLEMENTATION.
-
-
-  METHOD airplane_type.
-     rv_airplane_type = 'Passenger Plane'.
-  ENDMETHOD.
 ENDCLASS.
