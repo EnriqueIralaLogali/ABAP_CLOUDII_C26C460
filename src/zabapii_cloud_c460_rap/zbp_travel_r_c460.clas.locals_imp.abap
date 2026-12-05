@@ -246,9 +246,98 @@ CLASS lhc_Travel IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD deductDiscount.
+                                       " IMPORTANT TO EML
+    DATA travels_for_update TYPE TABLE FOR UPDATE Ztravel_r_c460.
+
+    DATA(keys_valid_discount) = keys.
+
+    LOOP AT keys_valid_discount ASSIGNING FIELD-SYMBOL(<key_valid_discount>)
+         WHERE %param-discount_percent IS INITIAL
+            OR %param-discount_percent > 100
+            OR %param-discount_percent <= 0.
+
+      APPEND VALUE #( %tky = <key_valid_discount>-%tky ) TO failed-travel.
+
+      APPEND VALUE #( %tky = <key_valid_discount>-%tky
+                      %msg = NEW /dmo/cm_flight_messages( textid = /dmo/cm_flight_messages=>discount_invalid
+                                                          severity = if_abap_behv_message=>severity-error )
+                      %op-%action-deductDiscount = if_abap_behv=>mk-on ) TO reported-travel.
+
+      DATA(lv_error) = abap_true.
+
+    ENDLOOP.
+
+    CHECK lv_error NE abap_true.
+
+    READ ENTITIES OF Ztravel_r_c460 IN LOCAL MODE
+         ENTITY Travel
+         FIELDS ( BookingFee )
+         WITH CORRESPONDING #( keys )
+         RESULT DATA(travels).
+
+   DATA percentage TYPE decfloat16.
+
+   LOOP AT travels ASSIGNING FIELD-SYMBOL(<travel>).
+
+      DATA(discount_percentage) = keys[ KEY id %tky = <travel>-%tky ]-%param-discount_percent.
+      percentage = discount_percentage / 100.
+      DATA(reduced_fee) = <travel>-BookingFee * ( 1 - percentage ).
+
+      APPEND VALUE #( %tky       = <travel>-%tky
+                      BookingFee = reduced_fee ) TO travels_for_update.
+
+    ENDLOOP.
+
+    MODIFY ENTITIES OF Ztravel_r_c460 IN LOCAL MODE
+           ENTITY Travel
+           UPDATE
+           FIELDS ( BookingFee )
+           WITH travels_for_update.
+
+    READ ENTITIES OF Ztravel_r_c403 IN LOCAL MODE
+          ENTITY Travel
+          ALL FIELDS
+          WITH CORRESPONDING #( keys )
+          RESULT DATA(travels_with_dicount).
+
+    result = VALUE #( FOR travel IN travels_with_dicount ( %tky   = travel-%tky
+                                                           %param = travel ) ).
+
   ENDMETHOD.
 
   METHOD reCalcTotalPrice.
+
+    READ ENTITIES OF Ztravel_r_c460 IN LOCAL MODE
+         ENTITY Travel
+         FIELDS ( BookingFee CurrencyCode )
+         WITH CORRESPONDING #( keys )
+         RESULT DATA(travels).
+
+   DELETE travels WHERE CurrencyCode IS INITIAL.
+
+   LOOP AT travels ASSIGNING FIELD-SYMBOL(<travel>).
+
+      CLEAR <travel>-TotalPrice.
+
+      SELECT SINGLE FROM /dmo/booking
+             FIELDS flight_price
+             WHERE currency_code EQ @<travel>-CurrencyCode
+             INTO @DATA(lv_flight_price).
+
+      IF sy-subrc EQ 0.
+        <travel>-TotalPrice += lv_flight_price.
+      ENDIF.
+
+      <travel>-TotalPrice += <travel>-BookingFee.
+
+    ENDLOOP.
+
+    MODIFY ENTITIES OF Ztravel_r_c403 IN LOCAL MODE
+           ENTITY Travel
+           UPDATE
+           FIELDS ( TotalPrice )
+           WITH CORRESPONDING #( travels ).
+
   ENDMETHOD.
 
   METHOD rejectTravel.
@@ -275,7 +364,7 @@ CLASS lhc_Travel IMPLEMENTATION.
   METHOD calculateTotalPrice.
 
     "EML
-    MODIFY ENTITIES OF Ztravel_r_c403 IN LOCAL MODE
+    MODIFY ENTITIES OF Ztravel_r_c460 IN LOCAL MODE
       ENTITY Travel
       EXECUTE reCalcTotalPrice
       FROM CORRESPONDING #( keys ).
