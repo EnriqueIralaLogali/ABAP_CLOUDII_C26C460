@@ -81,9 +81,25 @@ CLASS lhc_Travel IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD get_instance_authorizations.
+    
   ENDMETHOD.
 
   METHOD get_global_authorizations.
+    DATA(lv_technical_name) = cl_abap_context_info=>get_user_technical_name(  ).
+
+    IF requested_authorizations-%create EQ if_abap_behv=>mk-on.
+
+     IF lv_technical_name EQ 'CB9980001139'.
+       result-%create = if_abap_behv=>auth-allowed.
+     ELSE.
+       result-%create = if_abap_behv=>auth-unauthorized.
+
+      APPEND VALUE #( %msg   = NEW /dmo/cm_flight_messages( textid = /dmo/cm_flight_messages=>not_authorized
+                                                            severity = if_abap_behv_message=>severity-error )
+                      %global = if_abap_behv=>mk-on ) TO reported-travel.
+
+      ENDIF.
+    ENDIF.
   ENDMETHOD.
 
   METHOD acceptTravel.
