@@ -273,6 +273,13 @@ CLASS lhc_Travel IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD calculateTotalPrice.
+
+    "EML
+    MODIFY ENTITIES OF Ztravel_r_c403 IN LOCAL MODE
+      ENTITY Travel
+      EXECUTE reCalcTotalPrice
+      FROM CORRESPONDING #( keys ).
+     
   ENDMETHOD.
 
   METHOD setStatusToOpen.
