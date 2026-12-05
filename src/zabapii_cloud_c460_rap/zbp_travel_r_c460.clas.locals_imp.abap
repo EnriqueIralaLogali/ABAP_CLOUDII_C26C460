@@ -100,6 +100,39 @@ CLASS lhc_Travel IMPLEMENTATION.
 
       ENDIF.
     ENDIF.
+
+    IF requested_authorizations-%update      EQ if_abap_behv=>mk-on OR
+       requested_authorizations-%action-Edit EQ if_abap_behv=>mk-on.
+
+      IF lv_technical_name EQ 'CB9980001139'.
+        result-%update      = if_abap_behv=>auth-allowed.
+        result-%action-Edit = if_abap_behv=>auth-allowed.
+      ELSE.
+        result-%update      = if_abap_behv=>auth-unauthorized.
+        result-%action-Edit = if_abap_behv=>auth-unauthorized.
+
+        APPEND VALUE #( %msg = NEW /dmo/cm_flight_messages( textid = /dmo/cm_flight_messages=>not_authorized
+                                                            severity = if_abap_behv_message=>severity-error )
+                                   %global = if_abap_behv=>mk-on ) TO reported-travel.
+
+      ENDIF.
+
+    ENDIF.
+
+    IF requested_authorizations-%delete EQ if_abap_behv=>mk-on.
+
+      IF lv_technical_name EQ 'CB99800011390'.
+        result-%delete = if_abap_behv=>auth-allowed.
+      ELSE.
+        result-%delete = if_abap_behv=>auth-unauthorized.
+
+        APPEND VALUE #( %msg = NEW /dmo/cm_flight_messages( textid = /dmo/cm_flight_messages=>not_authorized
+                                                            severity = if_abap_behv_message=>severity-error )
+                                   %global = if_abap_behv=>mk-on ) TO reported-travel.
+      ENDIF.
+
+    ENDIF.
+
   ENDMETHOD.
 
   METHOD acceptTravel.
